@@ -1,0 +1,19 @@
+JARVIS — Built personally for Rory
+
+This folder contains the updated iPhone-friendly JARVIS website and Home Screen app metadata.
+
+IMPORTANT: Safari can only install a Home Screen web app from an HTTPS website address. The files in this ZIP are not yet hosted online, so they do not have an HTTPS address by themselves.
+
+A free hosting route:
+1. On your iPhone, open Safari and visit https://github.com
+2. Create/sign in to a free GitHub account.
+3. Create a new public repository named jarvis-rory.
+4. Upload the files from this folder to the repository (index.html, manifest.webmanifest, sw.js, icon.svg).
+5. In the repository, open Settings > Pages.
+6. Under Build and deployment, choose Deploy from a branch; select main and /(root), then Save.
+7. Wait for GitHub Pages to provide a URL ending in github.io/jarvis-rory/.
+8. In Safari, tap the address bar, type or paste that full https:// URL, and tap Go.
+9. Tap Share (square with upward arrow), scroll, then tap Add to Home Screen. Rename it JARVIS and tap Add.
+
+The page's top bar says “Built personally for Rory”.
+The AI chat connection still needs a provider key and internet. This update does not add paid services or make the AI run offline.

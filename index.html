@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111f">
+<title>JARVIS — Built personally for Rory</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--line:#22354d;--blue:#65c8ff;--muted:#9bb0c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#183453 0,#08111f 48%);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f4f8ff;min-height:100vh}
+header{position:sticky;top:0;background:#08111feF;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 13px) 17px 13px;z-index:2}
+.top{display:flex;align-items:center;gap:12px}.orb{width:42px;height:42px;border:1px solid #4e9acb;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 22px #3ca9ff44;color:var(--blue);font-size:22px}.brand{font-size:19px;font-weight:750;letter-spacing:2px}.status{margin-left:auto;color:#7fe0b3;font-size:11px;letter-spacing:1px}
+main{max-width:760px;margin:auto;padding:25px 15px 140px}.hero{text-align:center;padding:22px 0 25px}.hero .big{font-size:43px;color:var(--blue);text-shadow:0 0 25px #65c8ff66}.hero h1{font-size:25px;margin:9px 0 5px}.hero p{color:var(--muted);font-size:13px;margin:0}
+.messages{display:flex;flex-direction:column;gap:13px}.msg{max-width:90%;padding:13px 15px;border:1px solid var(--line);border-radius:17px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.assistant{align-self:flex-start;background:var(--panel);border-top-left-radius:5px}.user{align-self:flex-end;background:#123653;border-color:#285c7c;border-top-right-radius:5px}.who{font-size:10px;letter-spacing:1.2px;color:var(--blue);margin-bottom:5px}
+.composer{position:fixed;bottom:0;left:0;right:0;padding:12px 13px calc(env(safe-area-inset-bottom) + 12px);background:#08111ff2;backdrop-filter:blur(18px);border-top:1px solid var(--line)}.compose-inner{max-width:760px;margin:auto;display:flex;gap:8px;align-items:end}.compose-inner textarea{flex:1;resize:none;min-height:48px;max-height:130px;background:#101d30;border:1px solid #2a405a;border-radius:15px;color:white;padding:13px;font:inherit;outline:none}.send,.smallbtn{border:0;border-radius:14px;background:#65c8ff;color:#071321;font-weight:750;padding:0 17px;height:48px}.send:disabled{opacity:.5}.toolbar{max-width:760px;margin:0 auto 8px;display:flex;justify-content:space-between;gap:8px}.smallbtn{height:30px;padding:0 11px;font-size:11px;background:#172b42;color:#c7d9eb;border:1px solid #29425d}
+.settings{display:none;margin:0 auto 14px;max-width:760px;background:#101d30;border:1px solid var(--line);border-radius:16px;padding:14px}.settings.open{display:block}.settings label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}.settings input,.settings select{width:100%;background:#091524;color:white;border:1px solid #2a405a;border-radius:9px;padding:11px;font-size:14px}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}.notice{color:#ffd48a}.typing{color:var(--muted);font-size:13px;padding:5px}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="orb">J</div><div><div class="brand">JARVIS</div><div style="font-size:10px;color:#9bb0c8;margin-top:2px">Built personally for Rory</div></div><div class="status">PERSONAL AI</div></div></header>
+<main>
+<section class="hero"><div class="big">◉</div><h1>At your service, sir.</h1><p>Your personal AI workspace</p></section>
+<div class="toolbar"><button class="smallbtn" id="settingsBtn">AI CONNECTION</button><button class="smallbtn" id="clearBtn">NEW CHAT</button></div>
+<section class="settings" id="settings">
+  <b>Connect your AI model</b>
+  <label>Provider</label>
+  <select id="provider"><option value="openrouter">OpenRouter (free models available)</option><option value="custom">OpenAI-compatible endpoint</option></select>
+  <label>API key</label><input id="apiKey" type="password" placeholder="Paste your API key">
+  <label>Model ID</label><input id="model" value="deepseek/deepseek-r1-0528:free" placeholder="Provider model ID">
+  <label>API endpoint</label><input id="endpoint" value="https://openrouter.ai/api/v1/chat/completions">
+  <button class="smallbtn" style="margin-top:12px" id="saveBtn">SAVE ON THIS DEVICE</button>
+  <div class="hint">Get a key at <b>openrouter.ai/keys</b>. Choose a currently available free model in OpenRouter and enter its exact model ID here. Free model availability and limits can change. Your key is saved only in this browser's local storage and sent to the provider when you chat. Do not share this page or your key.</div>
+  <div class="hint notice">This is a browser-based client. The AI provider processes your prompts; this is not an offline model.</div>
+</section>
+<section class="messages" id="messages">
+  <div class="msg assistant"><div class="who">JARVIS</div>Good day, sir. My interface is ready. Connect an AI model under AI Connection, then ask me anything.</div>
+</section>
+</main>
+<div class="composer"><div class="compose-inner"><textarea id="prompt" rows="1" placeholder="Message JARVIS…"></textarea><button class="send" id="send">Send</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let history=[];
+const defaults={provider:"openrouter",endpoint:"https://openrouter.ai/api/v1/chat/completions",model:"deepseek/deepseek-r1-0528:free",apiKey:""};
+function load(){try{const s=JSON.parse(localStorage.getItem("jarvis-settings")||"{}");for(const k of Object.keys(defaults))$(k).value=s[k]??defaults[k]}catch{}}
+function save(){const s={};for(const k of Object.keys(defaults))s[k]=$(k).value.trim();localStorage.setItem("jarvis-settings",JSON.stringify(s));$("settings").classList.remove("open");add("assistant","Connection settings saved on this device.")}
+function add(role,text){const d=document.createElement("div");d.className="msg "+role;const w=document.createElement("div");w.className="who";w.textContent=role==="user"?"YOU":"JARVIS";const t=document.createElement("div");t.textContent=text;d.append(w,t);$("messages").append(d);window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});return t}
+async function send(){const prompt=$("prompt").value.trim();if(!prompt)return;const key=$("apiKey").value.trim(),model=$("model").value.trim(),endpoint=$("endpoint").value.trim();if(!key){$("settings").classList.add("open");add("assistant","Sir, please add your provider API key in AI Connection first.");return}
+$("prompt").value="";add("user",prompt);history.push({role:"user",content:prompt});$("send").disabled=true;const out=add("assistant","Connecting…");
+try{const headers={"Content-Type":"application/json","Authorization":"Bearer "+key};if($("provider").value==="openrouter"){headers["HTTP-Referer"]=location.href;headers["X-Title"]="JARVIS Personal AI"}
+const res=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({model,messages:[{role:"system",content:"You are JARVIS, a highly capable, honest, thoughtful personal AI assistant. Address the user as sir. Give accurate, useful answers. Never claim to have taken actions you have not taken."},...history],temperature:0.6})});
+const data=await res.json();if(!res.ok)throw new Error(data.error?.message||"Request failed ("+res.status+")");const answer=data.choices?.[0]?.message?.content;if(!answer)throw new Error("The provider returned no message.");out.textContent=answer;history.push({role:"assistant",content:answer});if(history.length>30)history=history.slice(-30);
+}catch(e){out.textContent="I couldn't reach the model: "+e.message+"\nCheck your API key, model ID, endpoint and connection."}
+finally{$("send").disabled=false;$("prompt").focus()}}
+$("settingsBtn").onclick=()=>$("settings").classList.toggle("open");$("saveBtn").onclick=save;$("send").onclick=send;$("clearBtn").onclick=()=>{history=[];$("messages").innerHTML='<div class="msg assistant"><div class="who">JARVIS</div>New conversation ready, sir.</div>'};$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});load();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body></html>
